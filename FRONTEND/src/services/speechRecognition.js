@@ -7,13 +7,13 @@ class SpeechRecognitionService {
     this.isListening = false
     this.isSupported = false
     this.currentLanguage = 'es-ES'
-    
+
     // Callbacks
     this.onResult = null
     this.onError = null
     this.onStart = null
     this.onEnd = null
-    
+
     this.init()
   }
 
@@ -54,7 +54,7 @@ class SpeechRecognitionService {
       // Procesar resultados
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const transcript = event.results[i][0].transcript
-        
+
         if (event.results[i].isFinal) {
           finalTranscript += transcript
         } else {
@@ -75,7 +75,7 @@ class SpeechRecognitionService {
     this.recognition.onerror = (event) => {
       console.error('Error en reconocimiento de voz:', event.error)
       this.isListening = false
-      
+
       if (this.onError) {
         this.onError(this.getErrorMessage(event.error))
       }
@@ -220,7 +220,7 @@ class ServerSpeechRecognitionService {
     this.mediaRecorder = null
     this.audioChunks = []
     this.isRecording = false
-    
+
     // Callbacks
     this.onResult = null
     this.onError = null
@@ -235,37 +235,37 @@ class ServerSpeechRecognitionService {
   async startListening() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      
+
       this.mediaRecorder = new MediaRecorder(stream, {
         mimeType: 'audio/webm;codecs=opus'
       })
-      
+
       this.audioChunks = []
-      
+
       this.mediaRecorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
           this.audioChunks.push(event.data)
         }
       }
-      
+
       this.mediaRecorder.onstop = async () => {
         const audioBlob = new Blob(this.audioChunks, { type: 'audio/webm' })
         await this.sendAudioToServer(audioBlob)
-        
+
         // Detener stream
         stream.getTracks().forEach(track => track.stop())
-        
+
         this.isRecording = false
         if (this.onEnd) this.onEnd()
       }
-      
+
       this.mediaRecorder.start()
       this.isRecording = true
-      
+
       if (this.onStart) this.onStart()
-      
+
       return Promise.resolve()
-      
+
     } catch (error) {
       console.error('Error iniciando grabación:', error)
       if (this.onError) this.onError('No se pudo acceder al micrófono')
@@ -290,13 +290,13 @@ class ServerSpeechRecognitionService {
     try {
       // Importar API dinámicamente para evitar circular imports
       const { translatorAPI } = await import('./api')
-      
+
       // Convertir blob a archivo
       const audioFile = new File([audioBlob], 'recording.webm', { type: 'audio/webm' })
-      
+
       // Enviar al backend
       const result = await translatorAPI.speechToText(audioFile)
-      
+
       if (result.success && this.onResult) {
         this.onResult({
           final: result.text,
@@ -306,7 +306,7 @@ class ServerSpeechRecognitionService {
       } else if (this.onError) {
         this.onError(result.message || 'Error en transcripción')
       }
-      
+
     } catch (error) {
       console.error('Error enviando audio al servidor:', error)
       if (this.onError) this.onError('Error procesando audio')
@@ -342,7 +342,7 @@ class ServerSpeechRecognitionService {
 export function createSpeechRecognitionService() {
   // Intentar usar Web Speech API primero
   const webSpeechService = new SpeechRecognitionService()
-  
+
   if (webSpeechService.isSupported) {
     console.log('Usando Web Speech API para STT')
     return webSpeechService

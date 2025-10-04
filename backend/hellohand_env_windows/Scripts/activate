@@ -38,7 +38,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\admin\Music\HelloHand\backend\hellohand_env_windows"
+VIRTUAL_ENV="C:\Users\Manrique Antonio\Desktop\HelloHand\backend\hellohand_env_windows"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

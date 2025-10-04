@@ -1,4 +1,3 @@
-// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
@@ -9,83 +8,78 @@ import 'screens/menu_conversacion_grupal_screen.dart';
 import 'screens/menu_crear_conversacion_grupal_screen.dart';
 import 'screens/menu_unirse_conversacion_grupal_screen.dart';
 import 'screens/menu_crear_conversacion_rapida_screen.dart';
-import 'screens/menu_unirse_conversacion_rapida_screen.dart'; 
+import 'screens/menu_unirse_conversacion_rapida_screen.dart';
 import 'screens/conversacion_grupal_screen.dart';
 import 'screens/conversacion_rapida_screen.dart';
 import 'services/api_service.dart';
 import 'services/websocket_service.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  final GoRouter _router = GoRouter(
-    initialLocation: '/home',
-    routes: [
-      GoRoute(
-        path: '/home',
-        builder: (context, state) => HomeScreen(),
-      ),
-      GoRoute(
-        path: '/test',
-        builder: (context, state) => TestScreen(),
-      ),
-      
-      // RUTAS CONVERSACIÓN RÁPIDA
-      GoRoute(
-        path: '/menu-conversacion-rapida',
-        builder: (context, state) => MenuConversacionRapidaScreen(),
-      ),
-      GoRoute(
-        path: '/menu-crear-conversacion-rapida',
-        builder: (context, state) => MenuCrearConversacionRapidaScreen(),
-      ),
-      GoRoute(
-        path: '/menu-unirse-conversacion-rapida',
-        builder: (context, state) => MenuUnirseConversacionRapidaScreen(),
-      ),
-      // RUTAS CONVERSACIÓN GRUPAL
-      GoRoute(
-        path: '/menu-conversacion-grupal',
-        builder: (context, state) => MenuConversacionGrupalScreen(),
-      ),
-      GoRoute(
-        path: '/menu-crear-conversacion-grupal',
-        builder: (context, state) => MenuCrearConversacionGrupalScreen(),
-      ),
-      GoRoute(
-        path: '/menu-unirse-conversacion-grupal',
-        builder: (context, state) => MenuUnirseConversacionGrupalScreen(),
-      ),
-      GoRoute(
-        path: '/conversacion-rapida/:roomId',
-        builder: (context, state) {
-        final roomId = state.pathParameters['roomId']!;
-        final name = state.uri.queryParameters['name'] ?? '';
-        final participantId = state.uri.queryParameters['participantId'];
-        final isCreator = state.uri.queryParameters['isCreator'] == 'true';
-    
-          return ConversacionRapidaScreen(
-          roomId: roomId,
-          participantName: name,
-          participantId: participantId,
-          isCreator: isCreator,
-        );
-      },
-    ),
-    ],
-  );
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final GoRouter router = GoRouter(
+      initialLocation: '/home',
+      routes: [
+        GoRoute(
+          path: '/home',
+          builder: (context, state) => HomeScreen(),
+        ),
+        GoRoute(
+          path: '/test',
+          builder: (context, state) => TestScreen(),
+        ),
+        GoRoute(
+          path: '/menu-conversacion-rapida',
+          builder: (context, state) => MenuConversacionRapidaScreen(),
+        ),
+        GoRoute(
+          path: '/menu-crear-conversacion-rapida',
+          builder: (context, state) => MenuCrearConversacionRapidaScreen(),
+        ),
+        GoRoute(
+          path: '/menu-unirse-conversacion-rapida',
+          builder: (context, state) => MenuUnirseConversacionRapidaScreen(),
+        ),
+        GoRoute(
+          path: '/menu-conversacion-grupal',
+          builder: (context, state) => MenuConversacionGrupalScreen(),
+        ),
+        GoRoute(
+          path: '/menu-crear-conversacion-grupal',
+          builder: (context, state) => MenuCrearConversacionGrupalScreen(),
+        ),
+        GoRoute(
+          path: '/menu-unirse-conversacion-grupal',
+          builder: (context, state) => MenuUnirseConversacionGrupalScreen(),
+        ),
+        GoRoute(
+          path: '/conversacion-rapida/:roomId',
+          builder: (context, state) {
+            final roomId = state.pathParameters['roomId']!;
+            final name = state.uri.queryParameters['name'] ?? '';
+            final isCreator = state.uri.queryParameters['isCreator'] == 'true';
+
+            return ConversacionRapidaScreen(
+              roomId: roomId,
+              participantName: name,
+              isCreator: isCreator,
+            );
+          },
+        ),
+      ],
+    );
+
     return MultiProvider(
       providers: [
-        // API Service para llamadas REST
         ChangeNotifierProvider(
           create: (context) => ApiService(),
         ),
-        // WebSocket Service para comunicación en tiempo real
         ChangeNotifierProvider(
           create: (context) => WebSocketService(),
         ),
@@ -96,8 +90,7 @@ class MyApp extends StatelessWidget {
           primarySwatch: Colors.purple,
           useMaterial3: true,
         ),
-        routerConfig: _router,
-        // Remover banner de debug en release
+        routerConfig: router,
         debugShowCheckedModeBanner: false,
       ),
     );

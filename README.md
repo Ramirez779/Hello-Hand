@@ -108,7 +108,7 @@ python -m venv hellohand_env
 # En Linux/Mac:
 source hellohand_env/bin/activate
 # En Windows:
-# hellohand_env\Scripts\activate
+hellohand_env\Scripts\activate
 
 # Instalar dependencias
 pip install -r requirements.txt

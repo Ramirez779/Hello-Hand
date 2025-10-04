@@ -15,10 +15,10 @@
 
       <!-- Contenido principal en grid -->
       <main class="main-content">
-          <!-- Columna derecha - Navegación -->
+        <!-- Columna derecha - Navegación -->
         <div class="navigation-section">
           <h2 class="section-title">Elige tu modalidad</h2>
-          
+
           <div class="navigation-buttons">
             <button @click="goToQuickConversation" class="nav-btn quick-btn">
               <div class="btn-icon">⚡</div>
@@ -55,7 +55,7 @@
           <div class="info-card">
             <h2 class="info-title">¿Qué es HelloHand?</h2>
             <p class="info-text">
-              Una plataforma de videollamadas diseñada para la comunicación inclusiva, 
+              Una plataforma de videollamadas diseñada para la comunicación inclusiva,
               permitiendo que personas sordas, mudas y oyentes se conecten sin barreras.
             </p>
           </div>
@@ -66,19 +66,19 @@
               <h3>Traducción de Señas</h3>
               <p>Reconocimiento en tiempo real de lenguaje de señas</p>
             </div>
-            
+
             <div class="feature-item">
               <div class="feature-icon">🎤</div>
               <h3>Voz a Texto</h3>
               <p>Convierte tu voz en mensajes de texto automáticamente</p>
             </div>
-            
+
             <div class="feature-item">
               <div class="feature-icon">🔊</div>
               <h3>Texto a Voz</h3>
               <p>Lee los mensajes en voz alta para mayor accesibilidad</p>
             </div>
-            
+
             <div class="feature-item">
               <div class="feature-icon">📹</div>
               <h3>Videollamadas HD</h3>
@@ -125,7 +125,7 @@ export default {
     goToQuickConversation() {
       this.$router.push('/create-quick')
     },
-    
+
     goToGroupMenu() {
       this.$router.push('/menu-grupal')
     }
@@ -170,8 +170,15 @@ export default {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .brand-text {
@@ -191,8 +198,15 @@ export default {
 }
 
 @keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .brand-slogan {
@@ -493,7 +507,7 @@ export default {
   .main-content {
     grid-template-columns: 1fr;
   }
-  
+
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -504,38 +518,38 @@ export default {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .brand-text {
     text-align: center;
   }
-  
+
   .brand-title {
     font-size: 2.5rem;
   }
-  
+
   .brand-slogan {
     font-size: 1.1rem;
   }
-  
+
   .features-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .stats-card {
     flex-direction: column;
     gap: 2rem;
   }
-  
+
   .stat-divider {
     width: 100px;
     height: 1px;
   }
-  
+
   .nav-btn {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .btn-content h3 {
     font-size: 1.5rem;
   }
